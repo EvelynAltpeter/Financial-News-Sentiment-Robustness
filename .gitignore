@@ -1,0 +1,7 @@
+private/
+.venv/
+.env*
+__pycache__/
+.pytest_cache/
+.idea/
+.ipynb_checkpoints/

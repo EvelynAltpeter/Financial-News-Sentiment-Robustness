@@ -1,0 +1,13 @@
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+vaderSentiment==3.3.2
+pyarrow==19.0.1
+transformers==4.55.4
+torch==2.8.0
+requests==2.34.2
+tokenizers==0.21.4
+safetensors==0.8.0
+pytest>=8,<10
+jupyterlab>=4,<5

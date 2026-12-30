@@ -1,0 +1,13 @@
+rewrite,negative,neutral,positive,model,style
+negative,40,0,0,VADER,neutral
+neutral,0,91,0,VADER,neutral
+positive,0,0,89,VADER,neutral
+negative,36,0,1,VADER,engagement
+neutral,4,91,1,VADER,engagement
+positive,0,0,87,VADER,engagement
+negative,38,3,6,FinBERT,neutral
+neutral,1,57,9,FinBERT,neutral
+positive,2,6,98,FinBERT,neutral
+negative,36,2,5,FinBERT,engagement
+neutral,2,57,4,FinBERT,engagement
+positive,3,7,104,FinBERT,engagement

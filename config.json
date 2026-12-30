@@ -1,0 +1,1 @@
+{"paraphrase":150,"trial":8,"control":260,"seed":30419,"pilot":25,"sample":500,"batch":5,"model":"openai/gpt-oss-120b","bootstrap":5000}
