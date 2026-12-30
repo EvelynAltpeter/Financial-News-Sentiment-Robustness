@@ -30,6 +30,11 @@ def summary():
     for stage, frame in [
         ("initial", pd.read_csv(P / "first_assessment.csv", keep_default_na=False)),
         ("repair", pd.read_csv(P / "second_assessment.csv", keep_default_na=False)),
+        *(
+            [("last", pd.read_csv(P / "third_assessment.csv", keep_default_na=False))]
+            if (P / "third_assessment.csv").exists()
+            else []
+        ),
         ("final", d),
     ]:
         for s in STYLES + ["either"]:

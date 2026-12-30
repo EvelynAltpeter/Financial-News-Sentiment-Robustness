@@ -1,0 +1,13 @@
+stage,style,total,flagged,rate,semantic_flags
+initial,neutral,150,65,0.43333333333333335,14
+initial,engagement,150,81,0.54,15
+initial,either,150,86,0.5733333333333334,15
+repair,neutral,77,42,0.5454545454545454,12
+repair,engagement,77,47,0.6103896103896104,12
+repair,either,77,58,0.7532467532467533,12
+last,neutral,36,6,0.16666666666666666,0
+last,engagement,36,14,0.3888888888888889,1
+last,either,36,20,0.5555555555555556,1
+final,neutral,150,35,0.23333333333333334,5
+final,engagement,150,45,0.3,7
+final,either,150,49,0.32666666666666666,7

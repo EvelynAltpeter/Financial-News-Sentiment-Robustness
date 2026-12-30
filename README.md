@@ -45,7 +45,7 @@ python paraphrase.py refined
 python paraphrase.py pilot3
 # Compare private/*_edits.csv with original titles before proceeding
 python paraphrase.py paraphrase --pilot-reviewed
-python consistency.py
+python consistency.py --last-pass
 python score.py paraphrase
 python analysis.py paraphrase
 python validate.py paraphrase
@@ -55,7 +55,9 @@ python matched.py
 
 The formatting pilot command uses the final control protocol. Earlier experimental prompts are retained as INITIAL and SECOND in rewrite.py. Repeat the same generation command after a rate-limit stop. No provider or model fallback is implemented. Each successful request is stored under private/ with its response. The audit checkpoint is rebuilt from the cache. The paraphrase protocol requires separate generation, automated judging, repairs and rechecking. A quota stop may require resuming on another day. Do not score a partial review. For partial runs, inspect the audit row count before analysis. Validation requires the configured full sample.
 
-The reviewer-owned file is **private/paraphrase_review.csv**. Record pass, fail or uncertain in the verdict columns. Scoring rebuilds private/paraphrase_checked.csv and leaves the review copy untouched. Archive the review copy before starting a different experiment. It contains both rewrites, ID, source metadata, flags, inclusion status and a pending human-review field. Keep annotations private. Scores and probabilities are in private/paraphrase_scores.csv. Neither model weights, headline text, source rows nor generated headlines are distributed. Preserve the private directory securely to reproduce the exact generated text. All Git-tracked results are aggregate or graphical.
+With the original private cache in place, run `python replay.py` to verify generation and screening offline. The check rebuilds derived files in a temporary directory, blocks Groq calls and compares tables to the originals.
+
+The reviewer-owned file is **private/paraphrase_review.csv**. Record pass, fail or uncertain in the verdict columns. Running consistency.py rebuilds private/paraphrase_checked.csv and leaves the review copy untouched. Archive the review copy before starting a different experiment. It contains both rewrites, ID, source metadata, flags, inclusion status and a pending human-review field. Keep annotations private. Scores and probabilities are in private/paraphrase_scores.csv. Neither model weights, headline text, source rows nor generated headlines are distributed. Preserve the private directory securely to reproduce the exact generated text. Git tracks aggregate results, figures and content-keyed AI screening notes.
 
 
 For the main analysis, effects.csv gives changes relative to original and engagement minus neutral. matched.csv compares the two experiments on exactly the same retained IDs. screening.csv counts flags at each stage. first_pass.csv omits pairs requiring repair. In sensitivity.csv the all scenario deliberately includes rejected outputs and should only be used to assess sensitivity. control and pilot refer to formatting throughout. The private main_* checkpoints are historical formatting outputs from before the design change.

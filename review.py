@@ -30,7 +30,9 @@ def export(phase):
         rows[f"{style}_flags"] = edits["flags"]
         if phase == "paraphrase":
             rows[f"{style}_selected_attempt"] = edits.stage
-            for attempt in ["first", "second"]:
+            for attempt in ["first", "second", "third"]:
+                if not (P / f"{attempt}_assessment.csv").exists():
+                    continue
                 versions = pd.read_csv(
                     P / f"{attempt}_assessment.csv", keep_default_na=False
                 )

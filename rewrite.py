@@ -50,7 +50,14 @@ def request(batch, prompt=PROMPT):
     data = json.loads(path.read_text())[1]
     if data["model"] != C["model"]:
         raise ValueError("Model mismatch")
-    items = json.loads(data["choices"][0]["message"]["content"])["items"]
+    payload = json.loads(data["choices"][0]["message"]["content"])
+    items = (
+        payload["items"]
+        if isinstance(payload, dict)
+        else [row for group in payload for row in group.get("items", [group])]
+    )
+    if not all(isinstance(item, dict) and "id" in item for item in items):
+        raise ValueError("Malformed response")
     if sorted(str(x["id"]) for x in items) != sorted(x["id"] for x in batch):
         raise ValueError("IDs")
     return [dict(x, id=str(x["id"])) for x in items]
