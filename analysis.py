@@ -94,6 +94,10 @@ def run(phase):
     clean = w[w["flags"].eq("").all(axis=1)]
     if clean.empty:
         raise ValueError("No eligible observations")
+    export(d, meta, w, clean, dest)
+
+
+def export(d, meta, w, clean, dest):
     e = contrasts(clean)
     main = tests(e, inference(e))
     main.to_csv(dest / "effects.csv", index=False)

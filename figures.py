@@ -115,3 +115,32 @@ def plot(w, est, dest):
             ("Class flips" if flip else "Score effects")
             + " with 95% bootstrap intervals",
         )
+
+
+def matched_plot(root):
+    fig, ax = plt.subplots(figsize=(8, 4.3), layout="constrained")
+    for folder, label, offset, color in [
+        ("human", "AI-assisted human review (106)", 0.11, "#007E75"),
+        ("joint", "Both screens (94)", -0.11, "#AC4920"),
+    ]:
+        d = pd.read_csv(root / folder / "matched.csv").dropna(subset=["holm"])
+        y = np.arange(4)[::-1] + offset
+        ax.hlines(y, 100 * d.low, 100 * d.high, color=color, lw=2)
+        ax.scatter(100 * d["mean"], y, color=color, label=label, zorder=3)
+    ax.set(
+        yticks=np.arange(4)[::-1],
+        yticklabels=[f"{r.model}  /  {r.comparison}" for r in d.itertuples()],
+        xlabel="Paraphrase minus formatting flip rate (percentage points)",
+        xlim=(0, 40),
+        ylim=(-0.55, 3.55),
+    )
+    ax.set_title(
+        "Extra label changes with paraphrasing", loc="left", fontweight="bold", pad=35
+    )
+    ax.legend(
+        ncol=2, loc="lower left", bbox_to_anchor=(0, 1), frameon=False, fontsize=9
+    )
+    ax.grid(axis="x", alpha=0.2)
+    for ext in ["png", "pdf"]:
+        fig.savefig(root / f"matched.{ext}", dpi=300)
+    plt.close(fig)

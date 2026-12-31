@@ -2,7 +2,13 @@
 
 How much do financial sentiment scores move when the same news is paraphrased? This experiment compares VADER and ProsusAI FinBERT on historical headlines, neutral paraphrases and engagement-oriented paraphrases. A separate control changes capitalization and punctuation. “Neutral” and “engagement” describe editorial instructions. Neither perceived neutrality nor reader response was measured.
 
-Read [findings](FINDINGS.md), [methods and sources](METHODS.md), or open [the notebook](results.ipynb). The [main results](results/paraphrase/) include aggregate CSVs and vector PDF and 300 dpi PNG figures. See the separate [formatting control](results/control/) and its [pilot](results/pilot/).
+Read [findings](FINDINGS.md), [methods and sources](METHODS.md), or open [the notebook](results.ipynb). The [primary results](results/human/) include aggregate CSVs and vector PDF and 300 dpi PNG figures. See the separate [formatting control](results/control/) and its [pilot](results/pilot/).
+
+## Offline adjudication update
+
+The main sample contains 106 pairs approved through AI-assisted human adjudication. The [joint sensitivity](results/joint/) uses 94 passing both screens. The [original automated analysis](results/paraphrase/) retains 101. See [screening disagreements](results/agreement.csv) and [matched effects](results/matched.png).
+
+After installing dependencies, place the supplied verdict CSV at `private/headline_human_verdicts.csv` alongside the archived private review worksheet, selected rewrites, sample and control and paraphrase scores. Run `python adjudicate.py` from the root. It makes no requests, writes the private ID join to `private/joined_review.csv` and exports only aggregate results. Run `python -m pytest -q` to verify. The notebook reads public aggregates without credentials. Exact row-level replication requires the private files. A new generation cannot be substituted for reviewed text.
 
 ## Local reproduction
 
@@ -16,13 +22,14 @@ python -m pip install --upgrade pip
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
 python -m pytest -q
-python fetch.py
-python prepare.py
+
 ```
 
 The notebook works with the committed aggregates alone. Run `jupyter lab results.ipynb`. No model or network is needed for ordinary tests.
 
-## Generation and review
+## Historical generation protocol
+
+Skip this section for adjudication. These steps require a separate fresh working copy. They include external requests and would replace local inputs. The original run began with `python fetch.py` and `python prepare.py`.
 
 Use only a confirmed free Groq account with no paid fallback. Set GROQ_API_KEY in your shell or a private PyCharm environment configuration. Never save it in project files. The client cannot verify billing settings. Each uncached request sends only sampled titles and opaque IDs to Groq. Repeated runs reuse exact request caches. A fresh API run may differ even at temperature zero.
 
@@ -60,4 +67,4 @@ With the original private cache in place, run `python replay.py` to verify gener
 The reviewer-owned file is **private/paraphrase_review.csv**. Record pass, fail or uncertain in the verdict columns. Running consistency.py rebuilds private/paraphrase_checked.csv and leaves the review copy untouched. Archive the review copy before starting a different experiment. It contains both rewrites, ID, source metadata, flags, inclusion status and a pending human-review field. Keep annotations private. Scores and probabilities are in private/paraphrase_scores.csv. Neither model weights, headline text, source rows nor generated headlines are distributed. Preserve the private directory securely to reproduce the exact generated text. Git tracks aggregate results, figures and content-keyed AI screening notes.
 
 
-For the main analysis, effects.csv gives changes relative to original and engagement minus neutral. matched.csv compares the two experiments on exactly the same retained IDs. screening.csv counts flags at each stage. first_pass.csv omits pairs requiring repair. In sensitivity.csv the all scenario deliberately includes rejected outputs and should only be used to assess sensitivity. control and pilot refer to formatting throughout. The private main_* checkpoints are historical formatting outputs from before the design change.
+For the archived automated analysis, effects.csv gives changes relative to original and engagement minus neutral. matched.csv compares the two experiments on exactly the same retained IDs. screening.csv counts flags at each stage. first_pass.csv omits pairs requiring repair. In sensitivity.csv the all scenario deliberately includes rejected outputs and should only be used to assess sensitivity. control and pilot refer to formatting throughout. The private main_* checkpoints are historical formatting outputs from before the design change.
